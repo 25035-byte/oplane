@@ -135,7 +135,7 @@ export function ResourcesPage() {
     <>
       <PageHeader
         title="Ressources académiques"
-        subtitle="Gérez les salles, enseignants, groupes et cours utilisés par le moteur d'optimisation"
+        subtitle="Gérez les salles, enseignants, groupes et cours de la planification"
         actions={<Button variant="primary" onClick={() => setModal({ open: true, editing: null })}><Plus size={15} /> Ajouter</Button>}
       />
 

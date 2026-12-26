@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, Clock3, Plus, Sparkles, TrendingUp, Users,
+  AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, Clock3, Plus, TrendingUp, Users,
 } from 'lucide-react'
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -18,12 +18,9 @@ export function DashboardPage() {
   const addSession = useOptiPlanStore((s) => s.addSession)
   const updateSession = useOptiPlanStore((s) => s.updateSession)
   const removeSession = useOptiPlanStore((s) => s.removeSession)
-  const toggleSessionLock = useOptiPlanStore((s) => s.toggleSessionLock)
-  const runOptimization = useOptiPlanStore((s) => s.runOptimization)
 
   const [filter, setFilter] = useState({ teacherId: '', roomId: '', groupId: '' })
   const [modal, setModal] = useState({ open: false, session: null, slot: null })
-  const [notice, setNotice] = useState(null)
 
   const metrics = useMemo(() => computeMetrics(data.sessions, data), [data])
   const conflictIds = useMemo(() => new Set(metrics.conflicts.flatMap((c) => c.sessionIds)), [metrics.conflicts])
@@ -40,44 +37,27 @@ export function DashboardPage() {
       x.startSlot <= 5 && 5 < x.startSlot + x.duration)
     return {
       ...room,
-      status: s ? (s.locked ? 'locked' : s.status === 'optimized' ? 'optimized' : 'occupied') : 'available',
+      status: s ? 'occupied' : 'available',
       session: s,
     }
   })
-
-  const handleOptimize = () => {
-    const result = runOptimization({ objective: 'balanced', objectiveLabel: 'Optimisation rapide' })
-    setNotice(`${result.before.hardConflicts} → ${result.after.hardConflicts} conflits · score ${result.after.score}/100`)
-  }
 
   return (
     <>
       <PageHeader
         title="Tableau de bord"
-        subtitle="Vue synthétique de la planification académique et des indicateurs d'optimisation"
+        subtitle="Vue synthétique de la planification académique et des indicateurs de charge"
         actions={
-          <>
-            <Button variant="secondary" onClick={() => setModal({ open: true, session: null, slot: null })}>
-              <Plus size={15} /> Nouvelle séance
-            </Button>
-            <Button variant="primary" onClick={handleOptimize}>
-              <Sparkles size={15} /> Optimiser le planning
-            </Button>
-          </>
+          <Button variant="primary" onClick={() => setModal({ open: true, session: null, slot: null })}>
+            <Plus size={15} /> Nouvelle séance
+          </Button>
         }
       />
 
-      {notice && (
-        <div className="mb-5 flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-800">
-          <span className="flex items-center gap-2"><CheckCircle2 size={15} /> Optimisation terminée : {notice}</span>
-          <button type="button" onClick={() => setNotice(null)} className="text-emerald-700 hover:underline">Fermer</button>
-        </div>
-      )}
-
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Séances planifiées" value={metrics.totalSessions} sublabel={`${metrics.teachingHours}h d'enseignement / semaine`} icon={CalendarDays} tone="blue" />
-        <StatCard label="Conflits actifs" value={metrics.hardConflicts} sublabel={metrics.hardConflicts ? 'Contraintes à résoudre' : 'Aucune violation détectée'} icon={AlertTriangle} tone={metrics.hardConflicts ? 'rose' : 'emerald'} />
-        <StatCard label="Score d'optimisation" value={`${metrics.score}/100`} sublabel={`Pénalité douce : ${metrics.softPenalty}`} icon={TrendingUp} tone="indigo" />
+        <StatCard label="Conflits actifs" value={metrics.hardConflicts} sublabel={metrics.hardConflicts ? 'Chevauchements à corriger' : 'Aucun chevauchement détecté'} icon={AlertTriangle} tone={metrics.hardConflicts ? 'rose' : 'emerald'} />
+        <StatCard label="Conformité du planning" value={`${metrics.score}/100`} sublabel="Absence de conflits d'occupation" icon={TrendingUp} tone="indigo" />
         <StatCard label="Occupation des salles" value={`${metrics.roomUtilization}%`} sublabel={`${data.rooms.length} salles · ${data.groups.length} groupes`} icon={Users} tone="navy" />
       </div>
 
@@ -124,8 +104,6 @@ export function DashboardPage() {
                 const meta = {
                   available: { label: 'Disponible', dot: 'bg-emerald-500', text: 'text-emerald-700', bg: 'bg-emerald-50' },
                   occupied: { label: 'Occupée', dot: 'bg-rose-500', text: 'text-rose-700', bg: 'bg-rose-50' },
-                  optimized: { label: 'Optimisée', dot: 'bg-indigo-500', text: 'text-indigo-700', bg: 'bg-indigo-50' },
-                  locked: { label: 'Verrouillée', dot: 'bg-amber-500', text: 'text-amber-700', bg: 'bg-amber-50' },
                 }[room.status]
                 return (
                   <div key={room.id} className="flex items-center justify-between gap-3 px-5 py-2.5">
@@ -151,7 +129,7 @@ export function DashboardPage() {
               <div className="flex flex-col items-center px-5 py-8 text-center">
                 <CheckCircle2 size={26} className="text-emerald-500" />
                 <p className="mt-2 text-xs font-medium text-slate-700">Planning sans conflit</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">Toutes les contraintes matérielles sont satisfaites.</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">Aucun chevauchement ni dépassement de capacité.</p>
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
@@ -219,7 +197,6 @@ export function DashboardPage() {
         initialSlot={modal.slot}
         onSave={(payload) => (payload.id ? updateSession(payload.id, payload) : addSession(payload))}
         onDelete={removeSession}
-        onToggleLock={toggleSessionLock}
       />
     </>
   )

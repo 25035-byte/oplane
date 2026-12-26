@@ -7,7 +7,6 @@ import { DAYS } from '../data/constants.js'
 import { computeMetrics } from '../domain/metrics.js'
 import { useOptiPlanStore } from '../store/useOptiPlanStore.js'
 import { Badge, Card, CardHeader, PageHeader, StatCard } from '../components/ui/Primitives.jsx'
-import { formatDateTime } from '../utils/format.js'
 
 const TYPE_COLORS = { CM: '#2563eb', TD: '#10b981', TP: '#7c3aed' }
 
@@ -32,13 +31,6 @@ export function StatisticsPage() {
     color: TYPE_COLORS[type],
   }))
 
-  const historyData = [...data.history].reverse().map((h) => ({
-    date: formatDateTime(h.date).split(' ')[0],
-    avant: h.before,
-    apres: h.after,
-    occupation: h.utilization,
-  }))
-
   const avgRoomUse = metrics.roomLoad.length
     ? Math.round(metrics.roomLoad.reduce((sum, r) => sum + r.utilization, 0) / metrics.roomLoad.length)
     : 0
@@ -47,7 +39,7 @@ export function StatisticsPage() {
     <>
       <PageHeader
         title="Statistiques & analyses"
-        subtitle="Indicateurs de charge, d'occupation et d'efficacité de l'optimisation"
+        subtitle="Indicateurs de charge, d'occupation et de répartition des enseignements"
         badge={<Badge variant="info" dot>{data.settings.academicYear}</Badge>}
       />
 
@@ -126,24 +118,18 @@ export function StatisticsPage() {
         </Card>
 
         <Card>
-          <CardHeader title="Évolution des optimisations" subtitle="Conflits avant / après et taux d'occupation" action={<Activity size={16} className="text-slate-400" />} />
+          <CardHeader title="Charge journalière" subtitle="Heures d'enseignement par jour de la semaine" action={<Activity size={16} className="text-slate-400" />} />
           <div className="h-64 px-3 pb-3 pt-4">
-            {historyData.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={historyData} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={{ fontSize: 12, borderRadius: 8, borderColor: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="avant" name="Conflits avant" stroke="#f43f5e" strokeWidth={2} dot={{ r: 3 }} />
-                  <Line type="monotone" dataKey="apres" name="Conflits après" stroke="#10b981" strokeWidth={2} dot={{ r: 3 }} />
-                  <Line type="monotone" dataKey="occupation" name="Occupation %" stroke="#2563eb" strokeWidth={2} strokeDasharray="4 3" dot={{ r: 3 }} />
-                </LineChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="flex h-full items-center justify-center text-xs text-slate-400">Aucun historique disponible</div>
-            )}
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={metrics.dailyLoad} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ fontSize: 12, borderRadius: 8, borderColor: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Line type="monotone" dataKey="hours" name="Heures" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
           </div>
         </Card>
       </div>

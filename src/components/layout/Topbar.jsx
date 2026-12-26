@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { AlertTriangle, CheckCircle2, Sparkles } from 'lucide-react'
+import { AlertTriangle, CheckCircle2 } from 'lucide-react'
 import { Badge } from '../ui/Primitives.jsx'
 
 export function Topbar({ settings, conflictCount, onMenuClick }) {
@@ -21,19 +21,15 @@ export function Topbar({ settings, conflictCount, onMenuClick }) {
 
       <div className="flex items-center gap-3">
         {conflictCount > 0 ? (
-          <Link to="/planning" className="hidden items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 sm:inline-flex">
+          <Link to="/planning" className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100">
             <AlertTriangle size={14} />
-            {conflictCount} conflit{conflictCount > 1 ? 's' : ''} détecté{conflictCount > 1 ? 's' : ''}
+            <span className="hidden sm:inline">{conflictCount} conflit{conflictCount > 1 ? 's' : ''} détecté{conflictCount > 1 ? 's' : ''}</span>
           </Link>
         ) : (
           <Badge variant="success" dot className="hidden sm:inline-flex">
             <CheckCircle2 size={12} className="mr-0.5" /> Planning valide
           </Badge>
         )}
-        <Link to="/optimisation" className="btn-primary hidden py-1.5 text-xs md:inline-flex">
-          <Sparkles size={14} />
-          Optimiser
-        </Link>
         <div className="hidden h-5 w-px bg-slate-200 md:block" />
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-800 text-[11px] font-semibold text-white">AD</div>

@@ -12,7 +12,6 @@ export function PlanningPage() {
   const addSession = useOptiPlanStore((s) => s.addSession)
   const updateSession = useOptiPlanStore((s) => s.updateSession)
   const removeSession = useOptiPlanStore((s) => s.removeSession)
-  const toggleSessionLock = useOptiPlanStore((s) => s.toggleSessionLock)
 
   const [filter, setFilter] = useState({ teacherId: '', roomId: '', groupId: '', type: '' })
   const [entity, setEntity] = useState({ type: 'teacher', id: 't1' })
@@ -144,7 +143,7 @@ export function PlanningPage() {
           <Card>
             <CardHeader title="Diagnostic des conflits" action={<Badge variant={metrics.hardConflicts ? 'danger' : 'success'}>{metrics.hardConflicts}</Badge>} />
             {metrics.conflicts.length === 0 ? (
-              <EmptyState icon={ShieldCheck} title="Aucun conflit" description="Toutes les contraintes d'occupation et de disponibilité sont respectées." />
+              <EmptyState icon={ShieldCheck} title="Aucun conflit" description="Aucun chevauchement ni dépassement de capacité détecté." />
             ) : (
               <div className="max-h-[420px] divide-y divide-slate-100 overflow-y-auto">
                 {metrics.conflicts.map((conflict) => (
@@ -179,7 +178,6 @@ export function PlanningPage() {
         initialSlot={modal.slot}
         onSave={(payload) => (payload.id ? updateSession(payload.id, payload) : addSession(payload))}
         onDelete={removeSession}
-        onToggleLock={toggleSessionLock}
       />
     </>
   )

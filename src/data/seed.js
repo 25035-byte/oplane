@@ -47,45 +47,27 @@ export const seedCourses = [
   { id: 'c16', code: 'MDS502', name: 'Machine Learning (TP)', teacherId: 't6', groupIds: ['g6'], type: 'TP', duration: 2, sessionsPerWeek: 1, priority: 1 },
 ]
 
-export const seedConstraints = [
-  { id: 'k1', type: 'unavailability', entityType: 'teacher', entityId: 't1', day: 0, slot: 0, weight: 10, label: 'Réunion département' },
-  { id: 'k2', type: 'unavailability', entityType: 'teacher', entityId: 't2', day: 2, slot: 5, weight: 10, label: 'Séminaire recherche' },
-  { id: 'k3', type: 'unavailability', entityType: 'teacher', entityId: 't3', day: 4, slot: 7, weight: 10, label: 'Commission pédagogique' },
-  { id: 'k4', type: 'unavailability', entityType: 'teacher', entityId: 't4', day: 1, slot: 0, weight: 10, label: 'Formation' },
-  { id: 'k5', type: 'unavailability', entityType: 'room', entityId: 'r1', day: 4, slot: 8, weight: 10, label: 'Maintenance audiovisuel' },
-  { id: 'k6', type: 'unavailability', entityType: 'room', entityId: 'r6', day: 2, slot: 7, weight: 10, label: 'Mise à jour logicielle' },
-  { id: 'k7', type: 'unavailability', entityType: 'group', entityId: 'g1', day: 1, slot: 8, weight: 10, label: 'Activité sportive' },
-  { id: 'k8', type: 'preference', entityType: 'teacher', entityId: 't5', day: 0, slot: 0, weight: 3, label: 'Préférence matin' },
-  { id: 'k9', type: 'fixed', entityType: 'course', entityId: 'c13', day: 0, slot: 2, weight: 20, label: 'Créneau institutionnel fixe' },
-]
-
 export const seedSessions = [
-  { id: 's1', courseId: 'c1', teacherId: 't1', roomId: 'r1', groupIds: ['g1'], day: 0, startSlot: 2, duration: 2, locked: false, status: 'planned' },
-  { id: 's2', courseId: 'c1', teacherId: 't1', roomId: 'r1', groupIds: ['g1'], day: 2, startSlot: 2, duration: 2, locked: false, status: 'planned' },
-  { id: 's3', courseId: 'c2', teacherId: 't6', roomId: 'r3', groupIds: ['g1'], day: 1, startSlot: 2, duration: 2, locked: false, status: 'planned' },
-  { id: 's4', courseId: 'c3', teacherId: 't6', roomId: 'r6', groupIds: ['g1'], day: 3, startSlot: 6, duration: 2, locked: false, status: 'planned' },
-  { id: 's5', courseId: 'c4', teacherId: 't2', roomId: 'r1', groupIds: ['g4'], day: 0, startSlot: 2, duration: 2, locked: false, status: 'planned' },
-  { id: 's6', courseId: 'c4', teacherId: 't2', roomId: 'r1', groupIds: ['g4'], day: 2, startSlot: 5, duration: 2, locked: false, status: 'planned' },
-  { id: 's7', courseId: 'c5', teacherId: 't2', roomId: 'r4', groupIds: ['g4'], day: 3, startSlot: 2, duration: 1, locked: false, status: 'planned' },
-  { id: 's8', courseId: 'c6', teacherId: 't2', roomId: 'r2', groupIds: ['g3'], day: 2, startSlot: 5, duration: 2, locked: false, status: 'planned' },
-  { id: 's9', courseId: 'c7', teacherId: 't3', roomId: 'r2', groupIds: ['g4'], day: 0, startSlot: 5, duration: 2, locked: false, status: 'planned' },
-  { id: 's10', courseId: 'c7', teacherId: 't3', roomId: 'r2', groupIds: ['g4'], day: 3, startSlot: 0, duration: 2, locked: false, status: 'planned' },
-  { id: 's11', courseId: 'c8', teacherId: 't3', roomId: 'r7', groupIds: ['g4'], day: 1, startSlot: 6, duration: 2, locked: false, status: 'planned' },
-  { id: 's12', courseId: 'c9', teacherId: 't4', roomId: 'r3', groupIds: ['g1', 'g2'], day: 1, startSlot: 5, duration: 2, locked: false, status: 'planned' },
-  { id: 's13', courseId: 'c10', teacherId: 't4', roomId: 'r4', groupIds: ['g5'], day: 2, startSlot: 7, duration: 2, locked: false, status: 'planned' },
-  { id: 's14', courseId: 'c11', teacherId: 't5', roomId: 'r1', groupIds: ['g5'], day: 1, startSlot: 0, duration: 2, locked: false, status: 'planned' },
-  { id: 's15', courseId: 'c11', teacherId: 't5', roomId: 'r2', groupIds: ['g5'], day: 4, startSlot: 2, duration: 2, locked: false, status: 'planned' },
-  { id: 's16', courseId: 'c12', teacherId: 't1', roomId: 'r6', groupIds: ['g2'], day: 0, startSlot: 5, duration: 2, locked: false, status: 'planned' },
-  { id: 's17', courseId: 'c13', teacherId: 't7', roomId: 'r2', groupIds: ['g4'], day: 0, startSlot: 2, duration: 2, locked: true, status: 'locked' },
-  { id: 's18', courseId: 'c14', teacherId: 't8', roomId: 'r5', groupIds: ['g3'], day: 3, startSlot: 7, duration: 2, locked: false, status: 'planned' },
-  { id: 's19', courseId: 'c15', teacherId: 't1', roomId: 'r1', groupIds: ['g6'], day: 4, startSlot: 0, duration: 2, locked: false, status: 'planned' },
-  { id: 's20', courseId: 'c16', teacherId: 't6', roomId: 'r6', groupIds: ['g6'], day: 2, startSlot: 7, duration: 2, locked: false, status: 'planned' },
-]
-
-export const seedHistory = [
-  { id: 'h1', date: '2026-12-08T09:12:00', objective: 'Équilibrage charge', before: 7, after: 3, utilization: 64, durationMs: 42, algorithm: 'MRV + Recherche locale', status: 'completed' },
-  { id: 'h2', date: '2026-12-14T14:35:00', objective: 'Réduction conflits', before: 5, after: 1, utilization: 71, durationMs: 58, algorithm: 'MRV + Recherche locale', status: 'completed' },
-  { id: 'h3', date: '2026-12-20T11:04:00', objective: 'Optimisation globale', before: 4, after: 2, utilization: 73, durationMs: 51, algorithm: 'MRV + Recherche locale', status: 'completed' },
+  { id: 's1', courseId: 'c1', teacherId: 't1', roomId: 'r1', groupIds: ['g1'], day: 0, startSlot: 2, duration: 2 },
+  { id: 's2', courseId: 'c1', teacherId: 't1', roomId: 'r1', groupIds: ['g1'], day: 2, startSlot: 2, duration: 2 },
+  { id: 's3', courseId: 'c2', teacherId: 't6', roomId: 'r3', groupIds: ['g1'], day: 1, startSlot: 2, duration: 2 },
+  { id: 's4', courseId: 'c3', teacherId: 't6', roomId: 'r6', groupIds: ['g1'], day: 3, startSlot: 6, duration: 2 },
+  { id: 's5', courseId: 'c4', teacherId: 't2', roomId: 'r1', groupIds: ['g4'], day: 0, startSlot: 2, duration: 2 },
+  { id: 's6', courseId: 'c4', teacherId: 't2', roomId: 'r1', groupIds: ['g4'], day: 2, startSlot: 5, duration: 2 },
+  { id: 's7', courseId: 'c5', teacherId: 't2', roomId: 'r4', groupIds: ['g4'], day: 3, startSlot: 2, duration: 1 },
+  { id: 's8', courseId: 'c6', teacherId: 't2', roomId: 'r2', groupIds: ['g3'], day: 2, startSlot: 5, duration: 2 },
+  { id: 's9', courseId: 'c7', teacherId: 't3', roomId: 'r2', groupIds: ['g4'], day: 0, startSlot: 5, duration: 2 },
+  { id: 's10', courseId: 'c7', teacherId: 't3', roomId: 'r2', groupIds: ['g4'], day: 3, startSlot: 0, duration: 2 },
+  { id: 's11', courseId: 'c8', teacherId: 't3', roomId: 'r7', groupIds: ['g4'], day: 1, startSlot: 6, duration: 2 },
+  { id: 's12', courseId: 'c9', teacherId: 't4', roomId: 'r3', groupIds: ['g1', 'g2'], day: 1, startSlot: 5, duration: 2 },
+  { id: 's13', courseId: 'c10', teacherId: 't4', roomId: 'r4', groupIds: ['g5'], day: 2, startSlot: 7, duration: 2 },
+  { id: 's14', courseId: 'c11', teacherId: 't5', roomId: 'r1', groupIds: ['g5'], day: 1, startSlot: 0, duration: 2 },
+  { id: 's15', courseId: 'c11', teacherId: 't5', roomId: 'r2', groupIds: ['g5'], day: 4, startSlot: 2, duration: 2 },
+  { id: 's16', courseId: 'c12', teacherId: 't1', roomId: 'r6', groupIds: ['g2'], day: 0, startSlot: 5, duration: 2 },
+  { id: 's17', courseId: 'c13', teacherId: 't7', roomId: 'r2', groupIds: ['g4'], day: 0, startSlot: 2, duration: 2 },
+  { id: 's18', courseId: 'c14', teacherId: 't8', roomId: 'r5', groupIds: ['g3'], day: 3, startSlot: 7, duration: 2 },
+  { id: 's19', courseId: 'c15', teacherId: 't1', roomId: 'r1', groupIds: ['g6'], day: 4, startSlot: 0, duration: 2 },
+  { id: 's20', courseId: 'c16', teacherId: 't6', roomId: 'r6', groupIds: ['g6'], day: 2, startSlot: 7, duration: 2 },
 ]
 
 export const initialData = {
@@ -93,13 +75,10 @@ export const initialData = {
   teachers: seedTeachers,
   groups: seedGroups,
   courses: seedCourses,
-  constraints: seedConstraints,
   sessions: seedSessions,
-  history: seedHistory,
   settings: {
     academicYear: '2026–2027',
     semester: 'Semestre 1',
     institution: 'SupNum — Nouakchott',
-    lastOptimizedAt: null,
   },
 }

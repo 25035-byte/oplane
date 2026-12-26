@@ -1,4 +1,4 @@
-import { AlertTriangle, Lock, Sparkles } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
 import { BREAK_SLOT, DAYS, SLOT_HEIGHT, SLOTS, STATUS_META } from '../../data/constants.js'
 import { getAvailability } from '../../domain/metrics.js'
 import { cn } from '../../utils/format.js'
@@ -145,8 +145,6 @@ export function WeeklyGrid({
                         <span className="truncate text-[11px] font-semibold leading-tight">{course?.name ?? 'Séance'}</span>
                         <span className="flex shrink-0 items-center gap-0.5">
                           {hasConflict && <AlertTriangle size={11} className="text-rose-600" />}
-                          {session.locked && <Lock size={10} className="text-amber-600" />}
-                          {session.status === 'optimized' && !hasConflict && <Sparkles size={10} className="text-indigo-500" />}
                         </span>
                       </div>
                       {(!compact || session.duration > 1) && (

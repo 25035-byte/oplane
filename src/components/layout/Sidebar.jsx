@@ -1,14 +1,12 @@
 import { NavLink } from 'react-router-dom'
 import {
-  BarChart3, CalendarDays, Database, LayoutDashboard, Settings2, ShieldAlert, Sparkles, X,
+  BarChart3, CalendarDays, Database, LayoutDashboard, Settings2, X,
 } from 'lucide-react'
 
 const NAV = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard, end: true },
   { to: '/planning', label: 'Emploi du temps', icon: CalendarDays, badge: 'conflicts' },
-  { to: '/optimisation', label: 'Optimisation', icon: Sparkles },
   { to: '/ressources', label: 'Ressources', icon: Database },
-  { to: '/contraintes', label: 'Contraintes', icon: ShieldAlert },
   { to: '/statistiques', label: 'Statistiques', icon: BarChart3 },
   { to: '/parametres', label: 'Paramètres', icon: Settings2 },
 ]
@@ -30,7 +28,7 @@ export function Sidebar({ open, onClose, conflictCount }) {
             </div>
             <div>
               <p className="text-[15px] font-semibold tracking-tight text-white">OptiPlan</p>
-              <p className="text-[10px] font-medium uppercase tracking-wider text-navy-300">Recherche opérationnelle</p>
+              <p className="text-[10px] font-medium uppercase tracking-wider text-navy-300">Gestion académique</p>
             </div>
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-1 text-navy-200 hover:bg-white/10 lg:hidden" aria-label="Fermer le menu">
@@ -75,14 +73,11 @@ export function Sidebar({ open, onClose, conflictCount }) {
           <div className="mt-8 rounded-lg border border-white/10 bg-white/[0.04] p-3.5">
             <div className="flex items-center gap-2 text-[11px] font-semibold text-white">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Moteur d'optimisation actif
+              Suivi du planning actif
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-navy-200">
-              minimisation pondérée des conflits · MRV + recherche locale
+              contrôle des chevauchements · disponibilités des salles et enseignants
             </p>
-            <NavLink to="/optimisation" onClick={onClose} className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-300 hover:text-white">
-              Lancer une résolution →
-            </NavLink>
           </div>
         </nav>
 

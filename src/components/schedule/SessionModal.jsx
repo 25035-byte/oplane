@@ -1,13 +1,13 @@
 import { useEffect, useMemo } from 'react'
 
 import { useForm } from 'react-hook-form'
-import { AlertTriangle, Lock, Trash2 } from 'lucide-react'
+import { AlertTriangle, Trash2 } from 'lucide-react'
 import { DAYS, SLOTS } from '../../data/constants.js'
 import { detectConflicts } from '../../domain/metrics.js'
 import { Button } from '../ui/Primitives.jsx'
 import { Modal } from '../ui/Modal.jsx'
 
-export function SessionModal({ open, onClose, data, sessions, session, initialSlot, onSave, onDelete, onToggleLock }) {
+export function SessionModal({ open, onClose, data, sessions, session, initialSlot, onSave, onDelete }) {
   const defaults = useMemo(() => ({
     courseId: session?.courseId ?? data.courses[0]?.id ?? '',
     roomId: session?.roomId ?? data.rooms[0]?.id ?? '',
@@ -15,7 +15,6 @@ export function SessionModal({ open, onClose, data, sessions, session, initialSl
     day: session?.day ?? initialSlot?.day ?? 0,
     startSlot: session?.startSlot ?? initialSlot?.slot ?? 0,
     duration: session?.duration ?? 2,
-    locked: session?.locked ?? false,
   }), [session, initialSlot, data.courses, data.rooms])
 
   const { register, watch, reset, handleSubmit } = useForm({ defaultValues: defaults })
@@ -44,8 +43,6 @@ export function SessionModal({ open, onClose, data, sessions, session, initialSl
       day: Number(values.day),
       startSlot: Number(values.startSlot),
       duration: Number(values.duration),
-      locked: Boolean(values.locked),
-      status: values.locked ? 'locked' : 'planned',
     }
     const others = sessions.filter((s) => s.id !== session?.id)
     return detectConflicts([...others, candidate], data).filter((c) => c.sessionIds.includes('preview'))
@@ -62,8 +59,6 @@ export function SessionModal({ open, onClose, data, sessions, session, initialSl
       day: Number(form.day),
       startSlot: Number(form.startSlot),
       duration: Number(form.duration),
-      locked: Boolean(form.locked),
-      status: form.locked ? 'locked' : 'planned',
     })
     onClose()
   }
@@ -76,11 +71,6 @@ export function SessionModal({ open, onClose, data, sessions, session, initialSl
       subtitle={session ? 'Ajustez le créneau, la salle ou l’enseignant' : 'Planifiez un créneau dans l’emploi du temps'}
       footer={
         <>
-          {session?.locked != null && (
-            <Button type="button" variant="secondary" onClick={() => { onToggleLock(session.id); onClose() }}>
-              <Lock size={14} /> {session.locked ? 'Déverrouiller' : 'Verrouiller'}
-            </Button>
-          )}
           {session && <Button type="button" variant="danger" className="mr-auto" onClick={() => { onDelete(session.id); onClose() }}><Trash2 size={14} /> Supprimer</Button>}
           <Button type="button" variant="secondary" onClick={onClose}>Annuler</Button>
           <Button type="submit" form="session-form" variant="primary">{session ? 'Enregistrer' : 'Ajouter'}</Button>
@@ -142,11 +132,6 @@ export function SessionModal({ open, onClose, data, sessions, session, initialSl
             })}
           </div>
         )}
-
-        <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
-          <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-500 focus:ring-brand-500" {...register('locked')} />
-          Verrouiller ce créneau (contrainte fixe pour l'optimiseur)
-        </label>
 
         {previewConflicts.length > 0 && (
           <div className="rounded-lg border border-rose-200 bg-rose-50 p-3">

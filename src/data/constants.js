@@ -33,12 +33,4 @@ export const SESSION_TYPES = {
 export const STATUS_META = {
   available: { label: 'Disponible', dot: 'bg-emerald-500', bg: 'bg-emerald-50', text: 'text-emerald-700' },
   occupied: { label: 'Occupé', dot: 'bg-rose-500', bg: 'bg-rose-50', text: 'text-rose-700' },
-  optimized: { label: 'Optimisé', dot: 'bg-indigo-500', bg: 'bg-indigo-50', text: 'text-indigo-700' },
-  locked: { label: 'Verrouillé', dot: 'bg-amber-500', bg: 'bg-amber-50', text: 'text-amber-700' },
-}
-
-export const CONSTRAINT_TYPES = {
-  unavailability: { label: 'Indisponibilité', color: 'rose' },
-  fixed: { label: 'Créneau fixe', color: 'indigo' },
-  preference: { label: 'Préférence', color: 'emerald' },
 }

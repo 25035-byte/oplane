@@ -1,15 +1,13 @@
 import { useRef, useState } from 'react'
 import { Download, RotateCcw, Save, Settings2, ShieldCheck, Upload } from 'lucide-react'
 import { useOptiPlanStore } from '../store/useOptiPlanStore.js'
-import { Badge, Button, Card, CardHeader, PageHeader } from '../components/ui/Primitives.jsx'
-import { formatDateTime } from '../utils/format.js'
+import { Button, Card, CardHeader, PageHeader } from '../components/ui/Primitives.jsx'
 
 export function SettingsPage() {
   const data = useOptiPlanStore((s) => s.data)
   const updateSettings = useOptiPlanStore((s) => s.updateSettings)
   const resetData = useOptiPlanStore((s) => s.resetData)
   const importData = useOptiPlanStore((s) => s.importData)
-  const clearOptimizationFlags = useOptiPlanStore((s) => s.clearOptimizationFlags)
   const fileRef = useRef(null)
   const [form, setForm] = useState({
     institution: data.settings.institution,
@@ -74,8 +72,7 @@ export function SettingsPage() {
           <div className="space-y-4 p-5">
             <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-600">
               <p className="font-medium text-slate-800">État de la base locale</p>
-              <p className="mt-1">{data.sessions.length} séances · {data.courses.length} cours · {data.rooms.length} salles · {data.constraints.length} contraintes</p>
-              <p className="mt-1">Dernière optimisation : {formatDateTime(data.settings.lastOptimizedAt)}</p>
+              <p className="mt-1">{data.sessions.length} séances · {data.courses.length} cours · {data.rooms.length} salles · {data.teachers.length} enseignants · {data.groups.length} groupes</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" onClick={exportJson}><Download size={15} /> Exporter JSON</Button>
@@ -83,7 +80,6 @@ export function SettingsPage() {
               <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={onImport} />
             </div>
             <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
-              <Button variant="secondary" onClick={() => { clearOptimizationFlags(); notify('Marqueurs d’optimisation effacés.') }}>Effacer les marqueurs</Button>
               <Button variant="danger" onClick={() => {
                 if (window.confirm('Réinitialiser toutes les données avec le jeu de démonstration ?')) {
                   resetData()
@@ -97,12 +93,12 @@ export function SettingsPage() {
       </div>
 
       <Card className="mt-5">
-        <CardHeader title="À propos du moteur OptiPlan" subtitle="Modélisation et résolution des problèmes de planification" />
+        <CardHeader title="À propos d'OptiPlan" subtitle="Gestion et contrôle de la planification académique" />
         <div className="grid gap-4 p-5 sm:grid-cols-3">
           {[
-            { title: 'Modèle CSP', text: 'Variables de décision (jour, créneau, salle) soumises à des contraintes dures : conflits d’agents, capacités et indisponibilités.' },
-            { title: 'Fonction objectif', text: 'Minimisation pondérée de la fragmentation, des écarts de charge, des inadéquations de salle et des préférences horaires.' },
-            { title: 'Algorithme', text: 'Construction gloutonne ordonnée par MRV (Minimum Remaining Values) suivie d’une recherche locale à descente de coût.' },
+            { title: 'Planification', text: 'Grille hebdomadaire interactive pour organiser les séances par jour, créneau, salle, enseignant et groupe.' },
+            { title: 'Contrôle des conflits', text: 'Détection en temps réel des chevauchements d’agents, des capacités insuffisantes et des dépassements de quota horaire.' },
+            { title: 'Données locales', text: 'Persistance automatique dans le navigateur avec export et import JSON pour la sauvegarde et le transfert.' },
           ].map((item) => (
             <div key={item.title} className="rounded-lg border border-slate-200/80 bg-slate-50/50 p-4">
               <p className="text-xs font-semibold text-navy-800">{item.title}</p>
@@ -110,7 +106,6 @@ export function SettingsPage() {
             </div>
           ))}
         </div>
-        <div className="px-5 pb-4"><Badge variant="purple" dot>Version 1.0.0 · Optimisation locale hors-ligne</Badge></div>
       </Card>
     </>
   )
